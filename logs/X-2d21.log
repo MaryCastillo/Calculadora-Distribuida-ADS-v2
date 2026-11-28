@@ -1,8 +1,0 @@
-=== CELULA X-2d21 (programa base, sin logica de operaciones) ===
-Carpeta de microservicios: /Users/mariafernanda/Desktop/Entrega Proyecto_ComputoDistribuido_Parcial3/servicios
-Persistencia en: /Users/mariafernanda/Desktop/Entrega Proyecto_ComputoDistribuido_Parcial3/servidor_X-2d21_resultados.csv
-Servicios activos: ninguno (esperando ordenes del Gestor de Servicios).
-Generacion 0 (original); replicas requeridas por servicio: 4
-Conectada al nodo localhost:6005 como CELULA.
-Esperando mensajes por broadcast...
-Asociada al nodo N5 del Campo de Datos.

@@ -1,9 +1,0 @@
-=== CELULA S2-SUMA-cd114 (programa base, sin logica de operaciones) ===
-Carpeta de microservicios: /Users/mariafernanda/Desktop/Entrega Proyecto_ComputoDistribuido_Parcial3/servicios
-Persistencia en: /Users/mariafernanda/Desktop/Entrega Proyecto_ComputoDistribuido_Parcial3/servidor_S2-SUMA-cd114_resultados.csv
-[S2-SUMA-cd114] INSTALL SUMA: OK - cargado SUMA-1.0.jar -> memoria, activo v1.0
-Generacion 1 (clon); replicas requeridas por servicio: 4
-Conectada al nodo localhost:6002 como CELULA.
-Esperando mensajes por broadcast...
-Asociada al nodo N2 del Campo de Datos.
-[S2-SUMA-cd114] ACK folio=G2-94ec-1 huella=G2@N2
