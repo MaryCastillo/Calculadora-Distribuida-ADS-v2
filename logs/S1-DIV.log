@@ -1,0 +1,9 @@
+=== CELULA S1-DIV (programa base, sin logica de operaciones) ===
+Carpeta de microservicios: /Users/mariafernanda/Desktop/Entrega Proyecto_ComputoDistribuido_Parcial3/servicios
+Persistencia en: /Users/mariafernanda/Desktop/Entrega Proyecto_ComputoDistribuido_Parcial3/servidor_S1-DIV_resultados.csv
+[S1-DIV] INSTALL DIV: OK - cargado DIV-1.0.jar -> memoria, activo v1.0
+Generacion 0 (original); replicas requeridas por servicio: 4
+Conectada al nodo localhost:6001 como CELULA.
+Esperando mensajes por broadcast...
+Asociada al nodo N1 del Campo de Datos.
+[S1-DIV] ACK folio=G4-72e0-1 huella=G4@N4>N1

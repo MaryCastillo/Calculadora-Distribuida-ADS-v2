@@ -1,0 +1,64 @@
+[  0s] Arrancando 4 nodos, 16 servidores y 4 GUI...
+[ 12s]    gestor: Conectado al nodo localhost:6001
+[ 14s] PASS  el gestor ve los 4 nodos y las 20 celulas (16 servidores + 4 GUI)
+[ 14s] === ESCENARIO 4: carga dinamica ===
+[ 14s]    gestor: Celula vacia X-9d68 lanzada en el nodo del puerto 6001
+[ 16s] PASS  la celula nueva X-9d68 arranca SIN servicios
+[ 20s] PASS  sin servicio, X-9d68 no confirma (ACK) la suma: ACK de [S4-SUMA, S1-SUMA, S2-SUMA, S3-SUMA]
+[ 20s]    gestor: Orden enviada: INSTALL SUMA 1.0 -> X-9d68
+[ 20s]    gestor: X-9d68 -> INSTALL SUMA: OK (cargado SUMA-1.0.jar -> memoria, activo v1.0)
+[ 21s] PASS  tras INSTALL, la topologia muestra SUMA 1.0 en X-9d68
+[ 25s] PASS  la celula con el servicio recien cargado confirma la suma (ACK de [S4-SUMA, S1-SUMA, S2-SUMA, X-9d68, S3-SUMA])
+[ 25s] === ESCENARIO 5: baja y modificacion ===
+[ 25s]    gestor: Orden enviada: REMOVE SUMA  -> S1-SUMA
+[ 25s]    gestor: Orden enviada: REMOVE SUMA  -> S2-SUMA
+[ 25s]    gestor: Orden enviada: REMOVE SUMA  -> S3-SUMA
+[ 25s]    gestor: Baja voluntaria: S1-SUMA retiro SUMA
+[ 25s]    gestor: S1-SUMA -> REMOVE SUMA: OK (descargado SUMA v1.0)
+[ 25s]    gestor: Baja voluntaria: S2-SUMA retiro SUMA
+[ 25s]    gestor: S2-SUMA -> REMOVE SUMA: OK (descargado SUMA v1.0)
+[ 25s]    gestor: Baja voluntaria: S3-SUMA retiro SUMA
+[ 25s]    gestor: S3-SUMA -> REMOVE SUMA: OK (descargado SUMA v1.0)
+[ 26s] PASS  tras 3 bajas voluntarias quedan 2 celulas con SUMA (S4-SUMA y X-9d68)
+[ 40s] PASS  la baja voluntaria NO dispara clonacion (clones de SUMA = 0, celulas con SUMA = 2)
+[ 44s] PASS  SUMA v1.0 responde 5 + 3 = '8' con 2 ACK (minimo de la GUI) (obtenido: 8, ACK=[S4-SUMA, X-9d68])
+[ 44s]    gestor: Orden enviada: UPDATE SUMA 2.0 -> X-9d68
+[ 44s]    gestor: Orden enviada: UPDATE SUMA 2.0 -> S4-SUMA
+[ 44s]    gestor: X-9d68 -> UPDATE SUMA: OK (sustituido v1.0 -> v2.0)
+[ 44s]    gestor: S4-SUMA -> UPDATE SUMA: OK (sustituido v1.0 -> v2.0)
+[ 45s] PASS  tras UPDATE, la topologia muestra SUMA 2.0 en las dos celulas
+[ 49s] PASS  SUMA v2.0 responde 5 + 3 = '8.00' con 2 ACK (obtenido: 8.00, ACK=[S4-SUMA, X-9d68])
+[ 49s]    gestor: Orden enviada: REMOVE SUMA  -> X-9d68
+[ 49s]    gestor: Baja voluntaria: X-9d68 retiro SUMA
+[ 49s]    gestor: X-9d68 -> REMOVE SUMA: OK (descargado SUMA v2.0)
+[ 49s] PASS  tras REMOVE, X-9d68 queda sin servicios
+[ 53s] PASS  X-9d68 deja de atender SUM_REQ y solo queda 1 ACK (< minimo 2: la GUI abortaria) (ACK=[S4-SUMA])
+[ 53s] === ESCENARIO 6: falla y autorrecuperacion (servicio MULT) ===
+[ 53s] PASS  MULT arranca con 4 celulas
+[ 53s]    gestor: Orden enviada: KILL   -> S2-MULT
+[ 54s]    gestor: S2-MULT -> KILL : OK (falla simulada)
+[ 59s] PASS  se detecta la perdida: S2-MULT desaparece de la topologia
+[ 60s]    gestor: Autorrecuperacion: S3-MULT clona MULT -> S3-MULT-c1ddd
+[ 63s] PASS  durante la falla MULT sigue respondiendo
+[ 63s] PASS  el sistema clona y MULT vuelve a 4 celulas (con 1 clon)
+[ 63s] === ESCENARIO 7: prevencion del 'cancer' ===
+[ 93s] PASS  30 s despues MULT sigue en 4 celulas y 1 solo clon (la clonacion se detuvo)
+[ 93s] === ESCENARIO 8: cambio de topologia ===
+[ 93s]    gestor: Nodo N5 lanzado en el puerto 6005 (peers: [localhost:6001, localhost:6002, localhost:6003, localhost:6004])
+[ 96s] PASS  el nuevo nodo N5 aparece en la topologia
+[ 96s]    gestor: Orden enviada: KILL   -> N3
+[100s] PASS  tras la caida de N3 el gestor deja de ver el nodo
+[102s]    gestor: Autorrecuperacion: S1-MULT clona MULT -> S1-MULT-cba70
+[102s]    gestor: Autorrecuperacion: S4-RESTA clona RESTA -> S4-RESTA-cc314
+[102s]    gestor: Autorrecuperacion: S4-DIV clona DIV -> S4-DIV-c8d60
+[104s] PASS  DIV 10 / 4 responde '2.5' sin N3 (obtenido: 2.5)
+[104s] PASS  las celulas aisladas con N3 se reemplazan: DIV vuelve a 4 celulas visibles
+[104s] PASS  DIV tiene 1 clon nuevo (antes 0, ahora 1)
+[104s] --- N3 vuelve: sus celulas reaparecen y el exceso se corrige ---
+[107s] PASS  N3 vuelve a la topologia
+[107s] PASS  DIV llega a 5 celulas momentaneamente (exceso)
+[133s]    gestor: Baja voluntaria: S4-DIV-c8d60 retiro DIV
+[135s]    gestor: Baja voluntaria: S4-RESTA-cc314 retiro RESTA
+[138s] PASS  el exceso sostenido se corrige: el clon se apaga y DIV vuelve a 4 sin clones de mas
+[138s] RESUMEN: 25 PASS, 0 FAIL
+[138s] Sistema detenido.

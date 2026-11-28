@@ -1,0 +1,13 @@
+=== CELULA S4-DIV (programa base, sin logica de operaciones) ===
+Carpeta de microservicios: /Users/mariafernanda/Desktop/Entrega Proyecto_ComputoDistribuido_Parcial3/servicios
+Persistencia en: /Users/mariafernanda/Desktop/Entrega Proyecto_ComputoDistribuido_Parcial3/servidor_S4-DIV_resultados.csv
+[S4-DIV] INSTALL DIV: OK - cargado DIV-1.0.jar -> memoria, activo v1.0
+Generacion 0 (original); replicas requeridas por servicio: 4
+Conectada al nodo localhost:6004 como CELULA.
+Esperando mensajes por broadcast...
+Asociada al nodo N4 del Campo de Datos.
+[S4-DIV] DIV: FALLA detectada, vivas=3 < nivel=4 (en gestacion=0)
+[S4-DIV] CLONANDO DIV: nuevo clon S4-DIV-cb187 (gen 1, pid 77189); vivas=3 nivel=4; clones hechos por esta celula: 1/3
+[S4-DIV] DIV: nivel cubierto (vivas=3, en gestacion=1, nivel=4). Clonacion detenida.
+[S4-DIV] ACK folio=G4-72e0-1 huella=G4@N4
+[S4-DIV] Atendiendo DIV_REQ folio=G4-72e0-1 (PRIMARIO) con DIV v1.0 (GUI G4): 10 / 4 = 2.5

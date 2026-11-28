@@ -1,0 +1,31 @@
+[  0s] Arrancando 4 nodos y 16 servidores (autorrecuperacion desactivada)...
+[ 13s] === ESCENARIOS 1 y 2: foliado y solicitudes simultaneas ===
+[ 13s] G1 envia 7 - 4
+[ 14s] G2 envia 10 / 2
+[ 14s] G3 envia 10 + 5
+[ 14s] G4 envia 6 / 2
+[ 14s] G2 envia 3 * 3
+[ 14s] G4 envia 1 * 2
+[ 17s] PASS  G1 fila 1: folio=G1-f0d6-1 fase=FINALIZADO ACK=4/4 (min 2) huella=G1@N1>N4 servidor=S4-RESTA 7 - 4 = 3
+[ 17s] PASS  G1 muestra solo sus propios folios (1 filas)
+[ 17s] PASS  G2 fila 1: folio=G2-c7c1-1 fase=FINALIZADO ACK=4/4 (min 2) huella=G2@N2>N1 servidor=S1-DIV 10 / 2 = 5
+[ 17s] PASS  G2 fila 2: folio=G2-c7c1-2 fase=FINALIZADO ACK=4/4 (min 2) huella=G2@N2 servidor=S2-MULT 3 * 3 = 9
+[ 17s] PASS  G2 muestra solo sus propios folios (2 filas)
+[ 17s] PASS  G3 fila 1: folio=G3-f9ea-1 fase=FINALIZADO ACK=4/4 (min 2) huella=G3@N3>N1 servidor=S1-SUMA 10 + 5 = 15
+[ 17s] PASS  G3 muestra solo sus propios folios (1 filas)
+[ 17s] PASS  G4 fila 1: folio=G4-e5b1-1 fase=FINALIZADO ACK=4/4 (min 2) huella=G4@N4 servidor=S4-DIV 6 / 2 = 3
+[ 17s] PASS  G4 fila 2: folio=G4-e5b1-2 fase=FINALIZADO ACK=4/4 (min 2) huella=G4@N4>N1 servidor=S1-MULT 1 * 2 = 2
+[ 17s] PASS  G4 muestra solo sus propios folios (2 filas)
+[ 18s] captura guardada: capturas/cap_01_foliado_cuatro_GUI.png
+[ 18s] === ESCENARIO 3a: una celula de suma caida ===
+[ 28s] G1 envia 25 + 15
+[ 31s] PASS  G1 25 + 15 FINALIZADO con 3 de 4 ACK y S2-SUMA ausente: folio=G1-f0d6-2 fase=FINALIZADO ACK=3/4 (min 2) ausentes: S2-SUMA huella=G1@N1>N3 servidor=S3-SUMA 25 + 15 = 40
+[ 31s] captura guardada: capturas/cap_02_ACK_ausentes_G1.png
+[ 31s] === ESCENARIO 3b: solo queda una celula de suma ===
+[ 40s] G1 envia 8 + 2
+[ 40s] PASS  G1 8 + 2 queda retenido en PROCESADO con 1 ACK: folio=G1-f0d6-3 fase=PROCESADO ACK=1/4 (min 2) huella=G1@N1>N4 servidor=- 8 + 2 = (esperando...)
+[ 40s] captura guardada: capturas/cap_03_reintento_procesado_G1.png
+[ 52s] PASS  G1 8 + 2 termina ABORTADO por ACK insuficientes: folio=G1-f0d6-3 fase=ABORTADO ACK=1/4 (min 2) ausentes: S1-SUMA,S2-SUMA,S3-SUMA huella=G1@N1>N4 servidor=- 8 + 2 = (ACK insuficientes (1 de 2 minimos))
+[ 52s] captura guardada: capturas/cap_04_ABORTADO_G1.png
+[ 52s] Sistema detenido.
+[ 52s] RESUMEN: 13 PASS, 0 FAIL

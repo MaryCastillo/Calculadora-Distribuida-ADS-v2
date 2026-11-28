@@ -1,0 +1,85 @@
+===========================================================
+ COMO EJECUTAR  -  Calculadora Distribuida (ADS) en macOS
+ Proyecto del Tercer Parcial - Computo Distribuido
+===========================================================
+Esta carpeta tiene TODO el codigo fuente. Para ponerlo en marcha
+solo necesitas el JDK 21 y hacer doble clic en un archivo.
+
+-----------------------------------------------------------
+PASO 1 - INSTALAR EL JDK 21 (solo una vez)
+-----------------------------------------------------------
+Necesitas el JDK 21 (no basta el JRE: el JRE ejecuta pero NO
+compila). Con Homebrew, en la Terminal:
+    brew install --cask temurin@21
+Comprueba con:
+    javac -version        (debe decir javac 21...)
+Sin Homebrew: descarga el .pkg de Temurin 21 (JDK, macOS) desde
+    https://adoptium.net/es/temurin/releases/
+
+-----------------------------------------------------------
+PASO 2 - EJECUTAR TODO (doble clic)
+-----------------------------------------------------------
+Doble clic en:
+    INICIAR_MAC.command
+Hace automaticamente, en orden:
+    1. Comprueba que haya un JDK disponible.
+    2. Compila el codigo si hace falta (crea la carpeta out).
+    3. Arranca los 4 nodos (malla completa N1..N4).
+    4. Espera a que los nodos esten escuchando (6001-6004).
+    5. Arranca las 16 celulas servidor.
+    6. Abre las 4 calculadoras (GUIs).
+Si el sistema ya estaba corriendo, NO abre procesos duplicados.
+La primera vez macOS puede bloquear el archivo: clic derecho,
+"Abrir" y confirmar.
+
+-----------------------------------------------------------
+PASO 3 - GESTOR DE SERVICIOS (doble clic)
+-----------------------------------------------------------
+Con el sistema ya iniciado, doble clic en:
+    GESTOR_MAC.command
+Desde el Gestor se puede dar de alta, baja y modificar servicios en
+la celula seleccionada, ver la topologia, agregar celulas o nodos y
+simular fallas (el sistema clona solo hasta recuperar el nivel).
+
+-----------------------------------------------------------
+PASO 4 - DETENER TODO (doble clic)
+-----------------------------------------------------------
+Doble clic en:
+    DETENER_MAC.command
+Cierra nodos, servidores, calculadoras, clones y el Gestor. No toca
+otros programas Java.
+
+-----------------------------------------------------------
+DESDE LA TERMINAL (opcional)
+-----------------------------------------------------------
+Parado en esta carpeta:
+    ./compilar.sh              compila (src -> out)
+    ./iniciar.sh               arranca todo
+    ./gestor.sh                abre el Gestor de Servicios
+    ./detener.sh               detiene todo
+    ./nodo.sh 3                reinicia el nodo N3 (sirve para 1 a 4)
+    ./construir_servicios.sh   reconstruye los microservicios (.jar)
+    pruebas/correr_prueba_gui.sh   prueba escenarios 1 a 3 con las GUI
+    pruebas/correr_pruebas.sh      prueba escenarios 4 a 8
+Puertos de los nodos: N1=6001, N2=6002, N3=6003, N4=6004.
+La salida de cada proceso queda en la carpeta logs.
+
+-----------------------------------------------------------
+MICROSERVICIOS
+-----------------------------------------------------------
+Los servicios de suma, resta, multiplicacion y division NO estan
+compilados en las celulas: viven como .jar en la carpeta "servicios".
+Esa carpeta ya viene construida; no hay que hacer nada para usarla.
+Solo si modificas un microservicio (carpeta "microservicios"):
+    ./construir_servicios.sh
+
+-----------------------------------------------------------
+NOTAS
+-----------------------------------------------------------
+- Funciona aunque la ruta tenga espacios. Puedes mover la carpeta
+  a cualquier lugar.
+- Al ejecutar se generan archivos CSV (bitacora y persistencia):
+    nodo_*_bitacora.csv, servidor_*_resultados.csv, gui_*_historial.csv
+- Mas detalles en README.md y REPORTE_TECNICO.md.
+- Guion de la demostracion en GUION_VIDEO.md.
+===========================================================
