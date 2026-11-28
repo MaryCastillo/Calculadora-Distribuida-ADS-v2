@@ -32,6 +32,12 @@ Si el sistema ya estaba corriendo, NO abre procesos duplicados.
 La primera vez macOS puede bloquear el archivo: clic derecho,
 "Abrir" y confirmar.
 
+Para los escenarios 1 a 3 del video (autorrecuperacion apagada),
+usa en su lugar:
+    INICIAR_SIN_AUTORRECUPERACION.command
+Para volver a levantar el nodo N3 (escenario 8):
+    REINICIAR_NODO_N3.command
+
 -----------------------------------------------------------
 PASO 3 - GESTOR DE SERVICIOS (doble clic)
 -----------------------------------------------------------
